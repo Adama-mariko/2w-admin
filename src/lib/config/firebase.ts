@@ -11,6 +11,7 @@ const app =
     apiKey: env.apiKey || "missing-config",
     authDomain: env.authDomain,
     projectId: env.projectId || "missing-config",
+    storageBucket: env.storageBucket,
     appId: env.appId,
   })
 
