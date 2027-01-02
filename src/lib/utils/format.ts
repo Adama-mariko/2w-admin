@@ -15,3 +15,17 @@ export function initialsOf(name: string): string {
   const last = words.length > 1 ? words[words.length - 1][0] : ""
   return `${first}${last}`.toUpperCase()
 }
+
+const pad = (value: number) => value.toString().padStart(2, "0")
+
+/** « 22/12 · 19:12 » (heure de Lomé = UTC). */
+export function formatShortDateTime(millis: number): string {
+  const d = new Date(millis)
+  return `${pad(d.getUTCDate())}/${pad(d.getUTCMonth() + 1)} · ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`
+}
+
+/** « 22/12/2026 19:12 » pour les exports. */
+export function formatFullDateTime(millis: number): string {
+  const d = new Date(millis)
+  return `${pad(d.getUTCDate())}/${pad(d.getUTCMonth() + 1)}/${d.getUTCFullYear()} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`
+}
