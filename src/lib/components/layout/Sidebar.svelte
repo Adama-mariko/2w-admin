@@ -75,9 +75,7 @@
 		{#each main as entry (entry.href)}
 			{@render item(entry, entry.href === '/merchants' ? pendingMerchants : 0)}
 		{/each}
-		<p class="px-3 pt-5 pb-1 text-[11px] font-semibold tracking-widest text-white/40 uppercase">
-			Réglages
-		</p>
+		<div class="h-4" aria-hidden="true"></div>
 		{#each settings as entry (entry.href)}
 			{@render item(entry)}
 		{/each}
