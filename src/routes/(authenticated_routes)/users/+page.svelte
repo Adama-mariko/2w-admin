@@ -36,8 +36,6 @@
   const blockUser = $derived(find(blockUid))
 </script>
 
-<svelte:head><title>Utilisateurs · 2W Admin</title></svelte:head>
-
 <PageHeader title="Utilisateurs" subtitle="Testeurs inscrits sur l’app mobile" />
 
 <div class="flex flex-col gap-4 p-8">
