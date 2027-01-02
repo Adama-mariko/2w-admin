@@ -1,1 +1,2 @@
-* text=auto
+# Fins de ligne : LF dans le dépôt et dans le dossier de travail (évite les faux changements sous Windows).
+* text=auto eol=lf
