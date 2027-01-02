@@ -23,6 +23,11 @@ class AuthStore {
 
   private started = false
 
+  /** Met à jour le nom affiché après un changement réussi. */
+  setName(name: string) {
+    if (this.profile) this.profile = { ...this.profile, name }
+  }
+
   start() {
     if (this.started) return
     this.started = true
