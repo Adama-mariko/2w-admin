@@ -8,9 +8,9 @@ import { env } from './env';
 const app =
 	getApps()[0] ??
 	initializeApp({
-		apiKey: env.apiKey,
+		apiKey: env.apiKey || 'missing-config',
 		authDomain: env.authDomain,
-		projectId: env.projectId,
+		projectId: env.projectId || 'missing-config',
 		appId: env.appId
 	});
 

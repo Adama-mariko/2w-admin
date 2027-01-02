@@ -9,4 +9,7 @@ export const env = {
 	useEmulators: import.meta.env.VITE_USE_EMULATORS === 'true'
 };
 
+/** Faux quand `.env.local` manque (lancé avec `npm run dev` sans projet Firebase). */
+export const firebaseConfigured = env.apiKey !== '' && env.projectId !== '';
+
 export const appVersion = 'v1.0.0';
