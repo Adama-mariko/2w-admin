@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from "$app/state"
   import { useQueryClient } from "@tanstack/svelte-query"
-  import { ArrowLeft, Check, X } from "@lucide/svelte"
+  import { Check, X } from "@lucide/svelte"
   import StatusBadge from "#lib/components/entities/StatusBadge.svelte"
   import PageHeader from "#lib/components/layout/PageHeader.svelte"
   import MerchantFileTile from "#lib/components/merchants/MerchantFileTile.svelte"
@@ -43,20 +43,13 @@
 </script>
 
 <PageHeader
+  backHref="/merchants"
+  backLabel="Retour à la liste"
   title={merchant?.shopName ?? "Marchand"}
   subtitle={merchant
     ? `Marchands › ${merchantStatusLabels[merchant.status]} › Fiche`
     : "Marchands › Fiche"}
->
-  {#snippet actions()}
-    <a
-      href="/merchants"
-      class="inline-flex items-center gap-1.5 rounded-lg border border-base-300 bg-white px-3 py-1.5 text-xs font-semibold hover:border-primary"
-    >
-      <ArrowLeft size={14} aria-hidden="true" />Retour à la liste
-    </a>
-  {/snippet}
-</PageHeader>
+></PageHeader>
 
 <div class="p-8">
   {#if query.isPending}
