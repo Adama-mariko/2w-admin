@@ -42,8 +42,6 @@
   }
 </script>
 
-<svelte:head><title>{merchant?.shopName ?? "Marchand"} · 2W Admin</title></svelte:head>
-
 <PageHeader
   title={merchant?.shopName ?? "Marchand"}
   subtitle={merchant

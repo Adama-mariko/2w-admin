@@ -48,8 +48,6 @@
     [merchant.merchantCode, merchant.location].filter(Boolean).join(" · ")
 </script>
 
-<svelte:head><title>Marchands · 2W Admin</title></svelte:head>
-
 <PageHeader title="Marchands" subtitle="Un marchand ne reçoit aucun paiement avant validation" />
 
 <div class="flex flex-col gap-4 p-8">
