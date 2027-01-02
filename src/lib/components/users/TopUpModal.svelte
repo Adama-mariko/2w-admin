@@ -1,6 +1,7 @@
 <script lang="ts">
   import { useQueryClient } from "@tanstack/svelte-query"
   import Modal from "#lib/components/ui/Modal.svelte"
+  import { topUpsQueryKey } from "#lib/hooks/useTopUpsQuery.ts"
   import { usersQueryKey } from "#lib/hooks/useUsersQuery"
   import type { UserRow } from "#lib/types/user"
   import { callErrorMessage } from "#lib/utils/call_errors"
@@ -34,7 +35,10 @@
     error = ""
     try {
       await topUpService({ userUid: user.uid, amount, idempotencyKey })
-      await queryClient.invalidateQueries({ queryKey: usersQueryKey })
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: usersQueryKey }),
+        queryClient.invalidateQueries({ queryKey: topUpsQueryKey }),
+      ])
       onclose()
     } catch (e) {
       error = callErrorMessage(e)
